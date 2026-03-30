@@ -6,3 +6,7 @@
 //
 
 import Foundation
+
+protocol VenuRepositoryProtocol {
+    func fetchVenus(for location: String) async throws -> [MatchedVenu]
+}

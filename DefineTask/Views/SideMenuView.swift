@@ -9,10 +9,18 @@ import SwiftUI
 
 struct SideMenuView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(alignment: .leading, spacing: 20) {
+            
+            Text("Menu")
+                .font(.title)
+                .bold()
+            
+            NavigationLink("All Match", destination: AllMatchView())
+            NavigationLink("Saved Match", destination: SavedMatchView())
+            
+            Spacer()
+        }
+        .padding()
+        .background(Color.white)
     }
-}
-
-#Preview {
-    SideMenuView()
 }

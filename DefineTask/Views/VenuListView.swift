@@ -8,11 +8,17 @@
 import SwiftUI
 
 struct VenuListView: View {
+    @Binding var matchVenus: [MatchedVenu]
+    var selectedVenu: (MatchedVenu) -> Void
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        List($matchVenus) { matchVenu in
+            VenuCard(matchVenu: matchVenu, selectedVenu: selectedVenu)
+        }
     }
 }
 
 #Preview {
-    VenuListView()
+    @Previewable @State var matchVenus: [MatchedVenu] = MatchedVenu.matchVenus
+    VenuListView(matchVenus: $matchVenus, selectedVenu:  { _ in})
 }
