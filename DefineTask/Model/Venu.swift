@@ -56,7 +56,7 @@ struct Venue: Codable {
     let beenHere: BeenHere
     let venuePage: VenuePage?
     let createdAt: Int
-    let timeZone: TimeZone
+    let timeZone: String
     let hereNow: HereNow
     let venueChains: [VenueChain]
     let url: String?
@@ -84,45 +84,21 @@ struct Category: Codable {
     let id, name, pluralName, shortName: String
     let icon: Icon
     let categoryCode: Int
-    let mapIcon: MapIcon
-    let mapTextColor: MapTextColor
-    let mapDarkTextColor: MapDarkTextColor
+    let mapIcon: String?
+    let mapTextColor: String?
+    let mapDarkTextColor: String?
     let primary: Bool
 }
 
 // MARK: - Icon
 struct Icon: Codable {
     let iconPrefix: String
-    let suffix: Suffix
+    let suffix: String?
     
     enum CodingKeys: String, CodingKey {
         case iconPrefix = "prefix"
         case suffix
     }
-}
-
-enum Suffix: String, Codable {
-    case png = ".png"
-}
-
-enum MapDarkTextColor: String, Codable {
-    case d5D7Da = "#d5d7da"
-    case ffa66E = "#ffa66e"
-    case the64D0Aa = "#64d0aa"
-}
-
-enum MapIcon: String, Codable {
-    case fsqBusiness = "fsq-business"
-    case fsqCommunityGovernment = "fsq-community-government"
-    case fsqDefault = "fsq-default"
-    case fsqDining = "fsq-dining"
-    case fsqLandmarksOutdoors = "fsq-landmarks-outdoors"
-}
-
-enum MapTextColor: String, Codable {
-    case ff5C00 = "#ff5c00"
-    case the39B88B = "#39b88b"
-    case the72767F = "#72767f"
 }
 
 // MARK: - Contact
@@ -134,12 +110,8 @@ struct Contact: Codable {
 // MARK: - HereNow
 struct HereNow: Codable {
     let count: Int
-    let summary: Summary
+    let summary: String
     let groups: [JSONAny]
-}
-
-enum Summary: String, Codable {
-    case nobodyHere = "Nobody here"
 }
 
 // MARK: - Location
@@ -151,8 +123,8 @@ struct Location: Codable {
     let postalCode: String?
     let cc: Cc
     let city: City
-    let state: VenuState
-    let country: Country
+    let state: String?
+    let country: String?
     let formattedAddress: [String]
     let neighborhood: String?
 }
@@ -165,23 +137,10 @@ enum City: String, Codable {
     case newYork = "New York"
 }
 
-enum Country: String, Codable {
-    case unitedStates = "United States"
-}
-
 // MARK: - LabeledLatLng
 struct LabeledLatLng: Codable {
-    let label: Label
+    let label: String?
     let lat, lng: Double
-}
-
-enum Label: String, Codable {
-    case display = "display"
-    case entrance = "entrance"
-}
-
-enum VenuState: String, Codable {
-    case ny = "NY"
 }
 
 // MARK: - Menu
@@ -211,10 +170,6 @@ struct Provider: Codable {
 // MARK: - Stats
 struct Stats: Codable {
     let tipCount, usersCount, checkinsCount: Int
-}
-
-enum TimeZone: String, Codable {
-    case americaNewYork = "America/New_York"
 }
 
 // MARK: - VenueChain

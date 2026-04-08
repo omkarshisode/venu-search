@@ -30,6 +30,7 @@ final class URLSessionNetworkClient: NetworkClient {
         do {
             return try JSONDecoder().decode(T.self, from: data)
         } catch {
+            print(error.localizedDescription)
             throw NetworkError.decodingError
         }
     }
